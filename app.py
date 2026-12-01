@@ -148,6 +148,9 @@ def mostrar_cronometro():
 
 
 def render_contexto_y_texto(caso: dict, meta: dict, expandido_texto: bool = True):
+    if caso.get("instruccion_general"):
+        st.info(caso["instruccion_general"])
+
     with st.expander("📚 Datos bibliográficos y fuente (clic para ver/ocultar)", expanded=True):
         st.markdown(f"**Documento:** {meta.get('titulo_documento', '')}")
         st.markdown(f"**Institución:** {meta.get('institucion_autora', '')}")
@@ -160,7 +163,12 @@ def render_contexto_y_texto(caso: dict, meta: dict, expandido_texto: bool = True
         if meta.get("proposito_comunicativo"):
             st.caption(f"Propósito: {meta['proposito_comunicativo']}")
 
-    st.warning(f"**Objetivo de lectura:** {meta.get('situacion_problema', caso.get('situacion_problema', ''))}")
+    situacion = meta.get("situacion_problema", caso.get("situacion_problema", ""))
+    if situacion:
+        st.warning(f"**Situación y objetivo de lectura:** {situacion}")
+
+    if caso.get("instruccion_lectura"):
+        st.markdown(caso["instruccion_lectura"])
 
     with st.expander("📖 Texto fuente completo (clic para ver/ocultar)", expanded=expandido_texto):
         for p in caso["parrafos"]:
@@ -217,6 +225,8 @@ def render_actividades():
 
     # --- BLOQUE 1 ---
     st.markdown("### Bloque 1: Género discursivo y propósito comunicativo")
+    if caso["bloque_1"].get("instruccion_previa"):
+        st.caption(caso["bloque_1"]["instruccion_previa"])
     st.write(caso["bloque_1"]["consigna"])
 
     preg_gen = caso["bloque_1"]["pregunta_genero"]
@@ -249,6 +259,8 @@ def render_actividades():
     if avance >= 2:
         st.divider()
         st.markdown("### Bloque 2: Estructura y localización rápida")
+        if caso["bloque_2"].get("instruccion_previa"):
+            st.caption(caso["bloque_2"]["instruccion_previa"])
         st.write(caso["bloque_2"]["consigna"])
         opciones_parrafos = [
             "Seleccionar...",
@@ -279,6 +291,8 @@ def render_actividades():
     if avance >= 3:
         st.divider()
         st.markdown("### Bloque 3: Estructuras léxico-gramaticales en contexto")
+        if caso["bloque_3"].get("instruccion_previa"):
+            st.caption(caso["bloque_3"]["instruccion_previa"])
         st.write(caso["bloque_3"]["consigna"])
         resp_b3 = []
         for idx, preg in enumerate(caso["bloque_3"]["preguntas"]):
@@ -304,6 +318,8 @@ def render_actividades():
     if avance >= 4:
         st.divider()
         st.markdown("### Bloque 4: Reelaboración de la información al español")
+        if caso["bloque_4"].get("instruccion_previa"):
+            st.caption(caso["bloque_4"]["instruccion_previa"])
         resp_b4 = st.text_area(
             caso["bloque_4"]["consigna"],
             height=130,
@@ -328,6 +344,8 @@ def render_actividades():
         st.divider()
         st.markdown("### Bloque 5: Auditoría de salida automática y valoración")
         b5 = caso["bloque_5"]
+        if b5.get("instruccion_previa"):
+            st.caption(b5["instruccion_previa"])
 
         st.info(f"**Traducción automática (Párrafo 4):**\n\n_{b5['traduccion_automatica']}_")
         resp_b5_trad = st.radio(
