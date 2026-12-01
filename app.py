@@ -52,68 +52,65 @@ def generar_pdf_comprobante(datos: dict) -> bytes:
     def txt(valor: str) -> str:
         return valor if usa_unicode else limpiar_ascii(valor)
 
+    def linea_multilinea(texto: str, alto: float = 5.5) -> None:
+        pdf.set_x(pdf.l_margin)
+        pdf.multi_cell(pdf.epw, alto, txt(texto), new_x="LMARGIN", new_y="NEXT")
+
     # Encabezado institucional
     pdf.set_font(familia, "B", 13)
-    pdf.cell(0, 8, txt("COMPROBANTE DE EVALUACIÓN — COLOQUIO DE EQUIVALENCIA"), new_x="LMARGIN", new_y="NEXT", align="C")
+    linea_multilinea("COMPROBANTE DE EVALUACIÓN — COLOQUIO DE EQUIVALENCIA", alto=8)
     pdf.set_font(familia, "", 9.5)
-    pdf.cell(0, 6, txt("Eje de Comprensión Lectora en Inglés (UNSL)"), new_x="LMARGIN", new_y="NEXT", align="C")
-    pdf.cell(0, 6, txt(f"Fecha y hora de envío: {datos['fecha_hora']}"), new_x="LMARGIN", new_y="NEXT", align="C")
-    pdf.ln(5)
+    linea_multilinea("Eje de Comprensión Lectora en Inglés (UNSL)", alto=6)
+    linea_multilinea(f"Fecha y hora de envío: {datos['fecha_hora']}", alto=6)
+    pdf.ln(4)
 
     # 1. Datos del estudiante
     pdf.set_font(familia, "B", 10.5)
-    pdf.cell(0, 7, txt("1. Datos del/de la estudiante"), new_x="LMARGIN", new_y="NEXT")
+    linea_multilinea("1. Datos del/de la estudiante", alto=7)
     pdf.set_font(familia, "", 9.5)
     est = datos["estudiante"]
-    pdf.cell(0, 6, txt(f"Apellido y Nombres: {est['nombre']}"), new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(0, 6, txt(f"DNI / N.º de Registro: {est['dni']}"), new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(0, 6, txt(f"Carrera de origen: {est['carrera_origen'] or 'No especificada'}"), new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(0, 6, txt(f"Carrera de destino: {est['carrera_destino'] or 'No especificada'}"), new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(0, 6, txt(f"Motivo del coloquio: {est['motivo']}"), new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(4)
+    linea_multilinea(f"Apellido y Nombres: {est['nombre']}")
+    linea_multilinea(f"DNI / N.º de Registro: {est['dni']}")
+    linea_multilinea(f"Carrera de origen: {est['carrera_origen'] or 'No especificada'}")
+    linea_multilinea(f"Carrera de destino: {est['carrera_destino'] or 'No especificada'}")
+    linea_multilinea(f"Motivo del coloquio: {est['motivo']}")
+    pdf.ln(3)
 
     # 2. Texto y fuente evaluada
     pdf.set_font(familia, "B", 10.5)
-    pdf.cell(0, 7, txt("2. Texto y fuente bibliográfica evaluada"), new_x="LMARGIN", new_y="NEXT")
+    linea_multilinea("2. Texto y fuente bibliográfica evaluada", alto=7)
     pdf.set_font(familia, "", 9.5)
     fuente = datos["fuente_bibliografica"]
-    pdf.multi_cell(0, 5.5, txt(f"Documento: {fuente['titulo_documento']}"))
-    pdf.multi_cell(0, 5.5, txt(f"Institución / Fuente: {fuente['institucion_autora']}"))
-    pdf.multi_cell(0, 5.5, txt(f"URL de origen: {fuente['url_fuente']}"))
-    pdf.ln(4)
+    linea_multilinea(f"Documento: {fuente['titulo_documento']}")
+    linea_multilinea(f"Institución / Fuente: {fuente['institucion_autora']}")
+    linea_multilinea(f"URL de origen: {fuente['url_fuente']}")
+    pdf.ln(3)
 
     # 3. Resultado automático de ítems objetivos
     pdf.set_font(familia, "B", 10.5)
-    pdf.cell(0, 7, txt("3. Resultado preliminar en ítems objetivos (Bloques 1, 2, 3 y 5)"), new_x="LMARGIN", new_y="NEXT")
+    linea_multilinea("3. Resultado preliminar en ítems objetivos (Bloques 1, 2, 3 y 5)", alto=7)
     pdf.set_font(familia, "", 9.5)
     res = datos["resultado_objetivo"]
-    pdf.cell(
-        0,
-        6,
-        txt(f"Aciertos registrados: {res['aciertos']} de {res['total']} ({res['porcentaje']} %)"),
-        new_x="LMARGIN",
-        new_y="NEXT",
+    linea_multilinea(
+        f"Aciertos registrados: {res['aciertos']} de {res['total']} ({res['porcentaje']} %)"
     )
-    pdf.ln(4)
+    pdf.ln(3)
 
     # 4. Respuesta enviada en Bloque 4
     pdf.set_font(familia, "B", 10.5)
-    pdf.cell(0, 7, txt("4. Reelaboración al español enviada (Bloque 4)"), new_x="LMARGIN", new_y="NEXT")
+    linea_multilinea("4. Reelaboración al español enviada (Bloque 4)", alto=7)
     pdf.set_font(familia, "", 9.5)
     texto_b4 = datos["respuesta_bloque_4_espanol"].strip() or "(Sin respuesta registrada)"
-    pdf.multi_cell(0, 5.5, txt(texto_b4))
-    pdf.ln(6)
+    linea_multilinea(texto_b4)
+    pdf.ln(5)
 
     # Nota informativa de cierre (sin espacios para completar)
     pdf.set_font(familia, "", 8.5)
-    pdf.multi_cell(
-        0,
-        5,
-        txt(
-            "Constancia emitida automáticamente por el sistema de evaluación. "
-            "El resultado definitivo del coloquio queda sujeto a la valoración docente de la "
-            "producción escrita del Bloque 4 y su posterior registro en acta institucional."
-        ),
+    linea_multilinea(
+        "Constancia emitida automáticamente por el sistema de evaluación. "
+        "El resultado definitivo del coloquio queda sujeto a la valoración docente de la "
+        "producción escrita del Bloque 4 y su posterior registro en acta institucional.",
+        alto=5,
     )
 
     return bytes(pdf.output())
