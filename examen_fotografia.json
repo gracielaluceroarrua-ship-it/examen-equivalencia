@@ -9,7 +9,7 @@
     "licencia_acceso": "Acceso abierto / Dominio público institucional (Recursos educativos y de archivo)",
     "proposito_comunicativo": "Estandarizar procedimientos técnicos básicos para documentar objetos físicos mediante fotografía digital fiel al original."
   },
-  "situacion_problema": "Eres estudiante de primer año y colaboras en el registro fotográfico de objetos de un museo universitario. Tu objetivo es consultar este manual técnico para evitar tres problemas concretos: reflejos por exceso de sol, fotos borrosas o granuladas, y tonos de color alterados al guardar archivos en JPEG.",
+  "situacion_problema": "Imagina que sos estudiante de primer año y colaborás en el registro fotográfico de objetos de un museo universitario. Tu objetivo es consultar este manual técnico para evitar tres problemas concretos: reflejos por exceso de sol, fotos borrosas o granuladas, y tonos de color alterados al guardar archivos en JPEG.",
   "parrafos": [
     {
       "numero": 1,
@@ -29,7 +29,7 @@
     }
   ],
   "bloque_1": {
-    "consigna": "Observa los datos bibliográficos, la URL institucional y el primer párrafo. ¿Por qué este documento resulta pertinente para tu objetivo de lectura?",
+    "consigna": "Observá los datos bibliográficos, la URL institucional y el primer párrafo. ¿Por qué este documento resulta pertinente para tu objetivo de lectura?",
     "opciones": [
       "A) Porque compara precios de cámaras comerciales y recomienda marcas de lentes.",
       "B) Porque es una guía técnica de un archivo nacional que explica cómo controlar luz y cámara para que colores, texturas y detalles sean fieles al objeto original.",
@@ -61,7 +61,7 @@
     ]
   },
   "bloque_3": {
-    "consigna": "Interpreta el sentido exacto de estas estructuras extraídas del texto:",
+    "consigna": "Interpretá el sentido exacto de estas estructuras extraídas del texto:",
     "preguntas": [
       {
         "fragmento": "«...Diffused daylight... is preferred over direct sunlight, which creates harsh contrast and glare.» (Párrafo 1)",
