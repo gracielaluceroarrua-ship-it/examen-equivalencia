@@ -1,12 +1,14 @@
 {
   "id_caso": "foto_doc_01",
   "area_destino": "Fotografía / Artes Visuales / Comunicación",
+  "instruccion_general": "INSTRUCCIONES DEL EXAMEN: Este coloquio evalúa tu comprensión lectora en inglés aplicada a una tarea concreta. Tienes un máximo de 60 minutos desde que inicias. Primero lee la situación problema y los datos bibliográficos; luego revisa el texto en inglés (puedes abrirlo o cerrarlo cuando lo necesites) y avanza bloque por bloque. Debes responder cada etapa para habilitar la siguiente. Al finalizar, se registrará tu envío y podrás descargar tu comprobante en PDF.",
+  "instruccion_lectura": "QUÉ HACER CON EL TEXTO FUENTE: Antes de responder las actividades, lee el texto de 4 párrafos que aparece a continuación para identificar de qué trata en general (lectura global) y dónde se abordan la luz, la exposición/apertura, el ISO y los formatos/balance de blancos (lectura localizada). No necesitas traducir palabra por palabra todo el texto; vuelve a los párrafos cada vez que lo requieras al resolver los bloques 1 a 5.",
   "metadatos_bibliograficos": {
     "titulo_documento": "Digital Photography for Object Documentation (Extracto adaptado para evaluación)",
     "institucion_autora": "Sustainable Heritage Network / U.S. National Archives and Records Administration (NARA)",
     "url_fuente": "https://www.archives.gov/preservation/products/definitions/digitization-guidelines.html",
     "licencia_acceso": "Acceso abierto / Dominio público institucional (Recursos educativos y de archivo)",
-    "situacion_problema": "Sos estudiante de primer año y colaborás en el registro fotográfico de objetos de un museo universitario. Tu objetivo es consultar este texto para evitar tres problemas concretos: reflejos por exceso de sol, fotos borrosas o granuladas, y tonos de color alterados al guardar archivos en JPEG."
+    "situacion_problema": "Sos estudiante de primer año y colaborás en el registro fotográfico de objetos de un museo universitario. Tu objetivo es consultar este manual técnico para evitar tres problemas concretos: reflejos por exceso de sol, fotos borrosas o granuladas, y tonos de color alterados al guardar archivos en JPEG."
   },
   "parrafos": [
     {
@@ -27,6 +29,7 @@
     }
   ],
   "bloque_1": {
+    "instruccion_previa": "ANTES DE RESPONDER EL BLOQUE 1: Revisa los metadatos bibliográficos (título, institución autora y URL) y relee el Párrafo 1 del texto fuente. Con esa información, responde las dos preguntas siguientes para reconocer el género discursivo y el propósito comunicativo del documento.",
     "consigna": "Reconocimiento del género y del propósito comunicativo: analiza el título, la institución autora, la URL y el Párrafo 1 para responder ambas preguntas.",
     "pregunta_genero": {
       "consigna": "1.1 ¿Qué género discursivo o tipo de texto es este documento?",
@@ -52,6 +55,7 @@
     }
   },
   "bloque_2": {
+    "instruccion_previa": "ANTES DE RESPONDER EL BLOQUE 2: Recorre los 4 párrafos del texto fuente (lectura rápida o scanning) buscando palabras clave y temas centrales de cada uno. Luego asigna a cada enunciado en español el número de párrafo donde se trata.",
     "consigna": "Indica en qué número de párrafo se desarrolla cada eje informativo:",
     "items": [
       {
@@ -73,6 +77,7 @@
     ]
   },
   "bloque_3": {
+    "instruccion_previa": "ANTES DE RESPONDER EL BLOQUE 3: Trabajarás con tres fragmentos breves extraídos de los párrafos 1, 2 y 3. Lee cada fragmento en su contexto dentro del texto fuente, fíjate en los conectores y pronombres resaltados o presentes (como 'which', 'but', 'whereas', 'though', 'to prevent') y elige la interpretación que expresa exactamente lo mismo en español.",
     "consigna": "Interpreta el sentido exacto de estas estructuras extraídas del texto:",
     "preguntas": [
       {
@@ -108,6 +113,7 @@
     ]
   },
   "bloque_4": {
+    "instruccion_previa": "ANTES DE ESCRIBIR EL BLOQUE 4: Revisa nuevamente la situación inicial (reflejos por sol, fotos borrosas/granuladas y tonos alterados al guardar en JPEG) y contrástala con los párrafos 1 a 4. Redacta en español una síntesis breve y clara (máximo 65 palabras) con tres recomendaciones prácticas respaldadas únicamente por el texto, sin agregar información externa ni copiar frases largas sin reelaborar.",
     "consigna": "Usando únicamente datos explícitos del texto, redacta en español (máximo 65 palabras) tres recomendaciones prácticas para resolver los tres problemas planteados en la situación inicial (reflejos, borrosidad/ruido y tintes de color en JPEG).",
     "criterios_clave": [
       "1) Usar luz difusa (sombra abierta o cielo nublado) en lugar de sol directo para evitar reflejos/contraste duro (P1).",
@@ -116,6 +122,7 @@
     ]
   },
   "bloque_5": {
+    "instruccion_previa": "ANTES DE RESPONDER EL BLOQUE 5: Compara el Párrafo 4 original en inglés con dos salidas automáticas: primero una traducción automática y luego un resumen generado por IA. Evalúa críticamente si ambas respetan o distorsionan lo que dice el texto y responde las tres preguntas.",
     "traduccion_automatica": "Disparar en formato RAW conserva la mayor cantidad de datos de imagen para su edición posterior. Por el contrario, al guardar imágenes en JPEG o TIFF, seleccionar el balance de blancos adecuado —como tungsteno bajo luces artificiales o luz diurna en exteriores— evita tintes de color no deseados.",
     "resumen_ia_defectuoso": "En conclusión, el manual indica que el formato JPEG conserva más información que el formato RAW y que no es necesario configurar el balance de blancos cuando se trabaja bajo luces artificiales.",
     "pregunta_traduccion": {
