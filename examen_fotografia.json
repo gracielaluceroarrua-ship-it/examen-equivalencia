@@ -4,12 +4,10 @@
   "metadatos_bibliograficos": {
     "titulo_documento": "Digital Photography for Object Documentation (Extracto adaptado para evaluación)",
     "institucion_autora": "Sustainable Heritage Network / U.S. National Archives and Records Administration (NARA)",
-    "tipo_fuente": "Manual técnico institucional / Guía de buenas prácticas de preservación",
     "url_fuente": "https://www.archives.gov/preservation/products/definitions/digitization-guidelines.html",
     "licencia_acceso": "Acceso abierto / Dominio público institucional (Recursos educativos y de archivo)",
-    "proposito_comunicativo": "Estandarizar procedimientos técnicos básicos para documentar objetos físicos mediante fotografía digital fiel al original."
+    "situacion_problema": "Sos estudiante de primer año y colaborás en el registro fotográfico de objetos de un museo universitario. Tu objetivo es consultar este texto para evitar tres problemas concretos: reflejos por exceso de sol, fotos borrosas o granuladas, y tonos de color alterados al guardar archivos en JPEG."
   },
-  "situacion_problema": "Imagina que sos estudiante de primer año y colaborás en el registro fotográfico de objetos de un museo universitario. Tu objetivo es consultar este manual técnico para evitar tres problemas concretos: reflejos por exceso de sol, fotos borrosas o granuladas, y tonos de color alterados al guardar archivos en JPEG.",
   "parrafos": [
     {
       "numero": 1,
@@ -29,15 +27,29 @@
     }
   ],
   "bloque_1": {
-    "consigna": "Observá los datos bibliográficos, la URL institucional y el primer párrafo. ¿Por qué este documento resulta pertinente para tu objetivo de lectura?",
-    "opciones": [
-      "A) Porque compara precios de cámaras comerciales y recomienda marcas de lentes.",
-      "B) Porque es una guía técnica de un archivo nacional que explica cómo controlar luz y cámara para que colores, texturas y detalles sean fieles al objeto original.",
-      "C) Porque enseña técnicas artísticas para retratos en blanco y negro al aire libre.",
-      "D) Porque describe procedimientos químicos de revelado analógico."
-    ],
-    "correcta": "B) Porque es una guía técnica de un archivo nacional que explica cómo controlar luz y cámara para que colores, texturas y detalles sean fieles al objeto original.",
-    "trazabilidad": "Verificable en los metadatos (National Archives / Manual técnico) y Párrafo 1 ('consistent lighting and controlled camera settings so that colors, textures, and details match the original item')."
+    "consigna": "Reconocimiento del género y del propósito comunicativo: analiza el título, la institución autora, la URL y el Párrafo 1 para responder ambas preguntas.",
+    "pregunta_genero": {
+      "consigna": "1.1 ¿Qué género discursivo o tipo de texto es este documento?",
+      "opciones": [
+        "Catálogo comercial con precios y ofertas de cámaras.",
+        "Manual técnico / guía de buenas prácticas de preservación y documentación.",
+        "Crónica artística sobre una exhibición fotográfica.",
+        "Informe contable o presupuestario de archivo."
+      ],
+      "correcta": "Manual técnico / guía de buenas prácticas de preservación y documentación.",
+      "trazabilidad": "La institución autora (National Archives / Sustainable Heritage Network), la URL de directrices y el lenguaje prescriptivo/técnico corresponden a un manual o guía de buenas prácticas."
+    },
+    "pregunta_proposito": {
+      "consigna": "1.2 ¿Cuál es el propósito comunicativo principal del texto para tu tarea de registro?",
+      "opciones": [
+        "Promocionar marcas y modelos comerciales de cámaras y lentes.",
+        "Relatar anécdotas personales de fotógrafos de prensa.",
+        "Estandarizar criterios de iluminación, cámara y formato para que colores, texturas y detalles coincidan con el objeto original.",
+        "Explicar el revelado químico de película fotográfica tradicional."
+      ],
+      "correcta": "Estandarizar criterios de iluminación, cámara y formato para que colores, texturas y detalles coincidan con el objeto original.",
+      "trazabilidad": "Verificable en el Párrafo 1 ('consistent lighting and controlled camera settings so that colors, textures, and details match the original item')."
+    }
   },
   "bloque_2": {
     "consigna": "Indica en qué número de párrafo se desarrolla cada eje informativo:",
@@ -61,7 +73,7 @@
     ]
   },
   "bloque_3": {
-    "consigna": "Interpretá el sentido exacto de estas estructuras extraídas del texto:",
+    "consigna": "Interpreta el sentido exacto de estas estructuras extraídas del texto:",
     "preguntas": [
       {
         "fragmento": "«...Diffused daylight... is preferred over direct sunlight, which creates harsh contrast and glare.» (Párrafo 1)",
