@@ -79,9 +79,9 @@ def generar_pdf_comprobante(datos: dict) -> bytes:
     linea_multilinea("2. Texto y fuente bibliográfica evaluada", alto=7)
     pdf.set_font(familia, "", 9.5)
     fuente = datos["fuente_bibliografica"]
-    linea_multilinea(f"Documento: {fuente['titulo_documento']}")
-    linea_multilinea(f"Institución / Fuente: {fuente['institucion_autora']}")
-    linea_multilinea(f"URL de origen: {fuente['url_fuente']}")
+    linea_multilinea(f"Documento: {fuente.get('titulo_documento', '')}")
+    linea_multilinea(f"Institución / Fuente: {fuente.get('institucion_autora', '')}")
+    linea_multilinea(f"URL de origen: {fuente.get('url_fuente', '')}")
     pdf.ln(3)
 
     # 3. Resultado automático de ítems objetivos
@@ -149,14 +149,18 @@ def mostrar_cronometro():
 
 def render_contexto_y_texto(caso: dict, meta: dict, expandido_texto: bool = True):
     with st.expander("📚 Datos bibliográficos y fuente (clic para ver/ocultar)", expanded=True):
-        st.markdown(f"**Documento:** {meta['titulo_documento']}")
-        st.markdown(f"**Institución:** {meta['institucion_autora']}")
-        st.markdown(f"**Tipo:** {meta['tipo_fuente']}")
-        st.markdown(f"**URL:** [{meta['url_fuente']}]({meta['url_fuente']})")
-        st.markdown(f"**Área:** {caso['area_destino']} | **Acceso:** {meta['licencia_acceso']}")
-        st.caption(f"Propósito: {meta['proposito_comunicativo']}")
+        st.markdown(f"**Documento:** {meta.get('titulo_documento', '')}")
+        st.markdown(f"**Institución:** {meta.get('institucion_autora', '')}")
+        if meta.get("tipo_fuente"):
+            st.markdown(f"**Tipo:** {meta['tipo_fuente']}")
+        url = meta.get("url_fuente", "")
+        if url:
+            st.markdown(f"**URL:** [{url}]({url})")
+        st.markdown(f"**Área:** {caso.get('area_destino', '')} | **Acceso:** {meta.get('licencia_acceso', '')}")
+        if meta.get("proposito_comunicativo"):
+            st.caption(f"Propósito: {meta['proposito_comunicativo']}")
 
-    st.warning(f"**Objetivo de lectura:** {caso['situacion_problema']}")
+    st.warning(f"**Objetivo de lectura:** {meta.get('situacion_problema', caso.get('situacion_problema', ''))}")
 
     with st.expander("📖 Texto fuente completo (clic para ver/ocultar)", expanded=expandido_texto):
         for p in caso["parrafos"]:
@@ -212,18 +216,31 @@ def render_actividades():
     st.progress(progreso_val, text=f"Etapa {min(avance, 5)} de 5")
 
     # --- BLOQUE 1 ---
-    st.markdown("### Bloque 1: Selección y justificación de la fuente")
-    resp_b1 = st.radio(
-        caso["bloque_1"]["consigna"],
-        caso["bloque_1"]["opciones"],
+    st.markdown("### Bloque 1: Género discursivo y propósito comunicativo")
+    st.write(caso["bloque_1"]["consigna"])
+
+    preg_gen = caso["bloque_1"]["pregunta_genero"]
+    resp_b1_gen = st.radio(
+        preg_gen["consigna"],
+        preg_gen["opciones"],
         index=None,
-        key="b1",
+        key="b1_gen",
         disabled=(avance > 1 or tiempo_vencido),
     )
+
+    preg_prop = caso["bloque_1"]["pregunta_proposito"]
+    resp_b1_prop = st.radio(
+        preg_prop["consigna"],
+        preg_prop["opciones"],
+        index=None,
+        key="b1_prop",
+        disabled=(avance > 1 or tiempo_vencido),
+    )
+
     if avance == 1 and not tiempo_vencido:
         if st.button("Confirmar Bloque 1 →", type="primary", use_container_width=True):
-            if resp_b1 is None:
-                st.warning("Selecciona una opción antes de continuar.")
+            if resp_b1_gen is None or resp_b1_prop is None:
+                st.warning("Responde ambas preguntas del Bloque 1 antes de continuar.")
             else:
                 st.session_state.bloque_actual = 2
                 st.rerun()
@@ -356,7 +373,8 @@ def render_actividades():
     # --- RESULTADOS Y DESCARGA DE COMPROBANTE PDF ---
     if st.session_state.finalizado or tiempo_vencido:
         st.divider()
-        b1_val = st.session_state.get("b1")
+        b1_gen_val = st.session_state.get("b1_gen")
+        b1_prop_val = st.session_state.get("b1_prop")
         b2_vals = [st.session_state.get(f"b2_{i}") for i in range(len(caso["bloque_2"]["items"]))]
         b3_vals = [st.session_state.get(f"b3_{i}") for i in range(len(caso["bloque_3"]["preguntas"]))]
         b4_val = st.session_state.get("b4_texto", "")
@@ -365,10 +383,11 @@ def render_actividades():
         b5_ctx_val = st.session_state.get("b5_ctx")
 
         aciertos = 0
-        total_objetivos = 11
+        total_objetivos = 12
 
-        ok_b1 = b1_val == caso["bloque_1"]["correcta"]
-        aciertos += int(ok_b1)
+        ok_b1_gen = b1_gen_val == caso["bloque_1"]["pregunta_genero"]["correcta"]
+        ok_b1_prop = b1_prop_val == caso["bloque_1"]["pregunta_proposito"]["correcta"]
+        aciertos += int(ok_b1_gen) + int(ok_b1_prop)
 
         oks_b2 = [b2_vals[i] == item["correcta"] for i, item in enumerate(caso["bloque_2"]["items"])]
         aciertos += sum(oks_b2)
@@ -389,7 +408,14 @@ def render_actividades():
         )
 
         with st.expander("Retroalimentación y trazabilidad", expanded=False):
-            st.markdown(f"- **Bloque 1:** {'✅' if ok_b1 else '❌'} *{caso['bloque_1']['trazabilidad']}*")
+            st.markdown(
+                f"- **Bloque 1.1 (Género):** {'✅' if ok_b1_gen else '❌'} "
+                f"*{caso['bloque_1']['pregunta_genero']['trazabilidad']}*"
+            )
+            st.markdown(
+                f"- **Bloque 1.2 (Propósito):** {'✅' if ok_b1_prop else '❌'} "
+                f"*{caso['bloque_1']['pregunta_proposito']['trazabilidad']}*"
+            )
             st.markdown(f"- **Bloque 2:** {sum(oks_b2)}/4 aciertos.")
             for i, preg in enumerate(caso["bloque_3"]["preguntas"]):
                 st.markdown(f"- **Bloque 3.{i + 1}:** {'✅' if oks_b3[i] else '❌'} *{preg['trazabilidad']}*")
