@@ -16,6 +16,8 @@ DURACION_MAX_SEGUNDOS = 60 * 60  # Máximo 1 hora (3600 segundos)
 RUTA_FUENTE_TTF = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 RUTA_FUENTE_TTF_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
+CARRERA_DESTINO_FIJA = "Profesorado en Matemática (Plan 21/13)"
+
 
 @st.cache_data
 def cargar_caso(ruta: str) -> dict:
@@ -72,9 +74,7 @@ def generar_pdf_comprobante(datos: dict) -> bytes:
     linea_multilinea(f"Apellido: {est['apellido']}")
     linea_multilinea(f"Nombre: {est['nombre']}")
     linea_multilinea(f"DNI / N.º de Registro: {est['dni']}")
-    linea_multilinea(f"Carrera de origen: {est['carrera_origen'] or 'No especificada'}")
-    linea_multilinea(f"Carrera de destino: {est['carrera_destino'] or 'No especificada'}")
-    linea_multilinea(f"Motivo del coloquio: {est['motivo']}")
+    linea_multilinea(f"Carrera de destino: {CARRERA_DESTINO_FIJA}")
     pdf.ln(3)
 
     # 2. Texto y fuente evaluada
@@ -192,17 +192,8 @@ with st.expander("👤 Datos del/de la estudiante", expanded=(st.session_state.b
     apellido = st.text_input("Apellido", key="est_apellido")
     nombre = st.text_input("Nombre", key="est_nombre")
     dni = st.text_input("DNI / N.º de Registro", key="est_dni")
-    carrera_origen = st.text_input("Carrera de origen", key="est_origen")
-    carrera_destino = st.text_input("Carrera de destino", key="est_destino")
-    motivo = st.selectbox(
-        "Motivo del coloquio",
-        [
-            "Cambio de área disciplinar",
-            "Más de 5 años desde la aprobación",
-            "Ambos motivos",
-        ],
-        key="est_motivo",
-    )
+    st.caption(f"Carrera de destino: {CARRERA_DESTINO_FIJA}")
+
     if st.session_state.bloque_actual == 0:
         if st.button("Comenzar evaluación →", type="primary", use_container_width=True):
             if not apellido.strip() or not nombre.strip() or not dni.strip():
@@ -284,196 +275,4 @@ def render_actividades():
                 preg["opciones"],
                 index=None,
                 key=f"b3_{idx}",
-                disabled=(avance > 3 or tiempo_vencido),
-            )
-            resp_b3.append(r3)
-
-        if avance == 3 and not tiempo_vencido:
-            if st.button("Confirmar Bloque 3 →", type="primary", use_container_width=True):
-                if any(x is None for x in resp_b3):
-                    st.warning("Responde las 3 preguntas antes de continuar.")
-                else:
-                    st.session_state.bloque_actual = 4
-                    st.rerun()
-
-    # --- BLOQUE 4 ---
-    if avance >= 4:
-        st.divider()
-        st.markdown("### Bloque 4: Reelaboración de la información al español")
-        resp_b4 = st.text_area(
-            caso["bloque_4"]["consigna"],
-            height=130,
-            max_chars=550,
-            key="b4_texto",
-            disabled=(avance > 4 or tiempo_vencido),
-            placeholder="Escribe tu síntesis en español basada solo en el texto...",
-        )
-        palabras_b4 = len(resp_b4.split()) if resp_b4.strip() else 0
-        st.caption(f"Palabras: {palabras_b4} (sugerido: hasta 65).")
-
-        if avance == 4 and not tiempo_vencido:
-            if st.button("Confirmar Bloque 4 →", type="primary", use_container_width=True):
-                if not resp_b4.strip():
-                    st.warning("Escribe tu síntesis en español antes de continuar.")
-                else:
-                    st.session_state.bloque_actual = 5
-                    st.rerun()
-
-    # --- BLOQUE 5 ---
-    if avance >= 5:
-        st.divider()
-        st.markdown("### Bloque 5: Auditoría de salida automática y valoración")
-        b5 = caso["bloque_5"]
-
-        st.info(f"**Traducción automática (Párrafo 4):**\n\n_{b5['traduccion_automatica']}_")
-        resp_b5_trad = st.radio(
-            b5["pregunta_traduccion"]["consigna"],
-            b5["pregunta_traduccion"]["opciones"],
-            index=None,
-            key="b5_trad",
-            disabled=(st.session_state.finalizado or tiempo_vencido),
-        )
-
-        st.error(f"**Resumen automático por IA:**\n\n_{b5['resumen_ia_defectuoso']}_")
-        resp_b5_ia = st.radio(
-            b5["pregunta_resumen_ia"]["consigna"],
-            b5["pregunta_resumen_ia"]["opciones"],
-            index=None,
-            key="b5_ia",
-            disabled=(st.session_state.finalizado or tiempo_vencido),
-        )
-
-        resp_b5_ctx = st.radio(
-            b5["pregunta_valoracion_contexto"]["consigna"],
-            b5["pregunta_valoracion_contexto"]["opciones"],
-            index=None,
-            key="b5_ctx",
-            disabled=(st.session_state.finalizado or tiempo_vencido),
-        )
-
-        st.divider()
-        if st.button(
-            "Finalizar examen y generar comprobante (.pdf)",
-            type="primary",
-            use_container_width=True,
-            disabled=st.session_state.finalizado,
-        ):
-            if not apellido.strip() or not nombre.strip() or not dni.strip():
-                st.error("Verifica que Apellido, Nombre y DNI estén completos.")
-            elif None in (resp_b5_trad, resp_b5_ia, resp_b5_ctx) and not tiempo_vencido:
-                st.warning("Completa las tres preguntas del Bloque 5 antes de finalizar.")
-            else:
-                st.session_state.finalizado = True
-                st.rerun()
-
-    # --- RESULTADOS Y DESCARGA DE COMPROBANTE PDF ---
-    if st.session_state.finalizado or tiempo_vencido:
-        st.divider()
-        b1_val = st.session_state.get("b1")
-        b2_vals = [st.session_state.get(f"b2_{i}") for i in range(len(caso["bloque_2"]["items"]))]
-        b3_vals = [st.session_state.get(f"b3_{i}") for i in range(len(caso["bloque_3"]["preguntas"]))]
-        b4_val = st.session_state.get("b4_texto", "")
-        b5_trad_val = st.session_state.get("b5_trad")
-        b5_ia_val = st.session_state.get("b5_ia")
-        b5_ctx_val = st.session_state.get("b5_ctx")
-
-        aciertos = 0
-        total_objetivos = 11
-
-        ok_b1 = b1_val == caso["bloque_1"]["correcta"]
-        aciertos += int(ok_b1)
-
-        oks_b2 = [b2_vals[i] == item["correcta"] for i, item in enumerate(caso["bloque_2"]["items"])]
-        aciertos += sum(oks_b2)
-
-        oks_b3 = [b3_vals[i] == preg["correcta"] for i, preg in enumerate(caso["bloque_3"]["preguntas"])]
-        aciertos += sum(oks_b3)
-
-        b5 = caso["bloque_5"]
-        ok_b5_trad = b5_trad_val == b5["pregunta_traduccion"]["correcta"]
-        ok_b5_ia = b5_ia_val == b5["pregunta_resumen_ia"]["correcta"]
-        ok_b5_ctx = b5_ctx_val == b5["pregunta_valoracion_contexto"]["correcta"]
-        aciertos += sum([ok_b5_trad, ok_b5_ia, ok_b5_ctx])
-
-        porcentaje_auto = round((aciertos / total_objetivos) * 100, 1)
-
-        st.success(
-            f"Resultado preliminar en ítems objetivos: **{aciertos}/{total_objetivos} ({porcentaje_auto} %)**."
-        )
-
-        with st.expander("Retroalimentación y trazabilidad", expanded=False):
-            st.markdown(f"- **Bloque 1:** {'✅' if ok_b1 else '❌'} *{caso['bloque_1']['trazabilidad']}*")
-            st.markdown(f"- **Bloque 2:** {sum(oks_b2)}/4 aciertos.")
-            for i, preg in enumerate(caso["bloque_3"]["preguntas"]):
-                st.markdown(f"- **Bloque 3.{i + 1}:** {'✅' if oks_b3[i] else '❌'} *{preg['trazabilidad']}*")
-            st.markdown(f"- **Bloque 5:** {sum([ok_b5_trad, ok_b5_ia, ok_b5_ctx])}/3 aciertos.")
-            st.markdown("**Criterios Bloque 4:**")
-            for crit in caso["bloque_4"]["criterios_clave"]:
-                st.markdown(f"  - {crit}")
-
-        registro = {
-            "fecha_hora": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "estudiante": {
-                "apellido": apellido,
-                "nombre": nombre,
-                "dni": dni,
-                "carrera_origen": carrera_origen,
-                "carrera_destino": carrera_destino,
-                "motivo": motivo,
-            },
-            "caso_evaluado": caso["id_caso"],
-            "fuente_bibliografica": meta,
-            "resultado_objetivo": {
-                "aciertos": aciertos,
-                "total": total_objetivos,
-                "porcentaje": porcentaje_auto,
-            },
-            "respuesta_bloque_4_espanol": b4_val,
-        }
-
-        # Envío opcional a Google Sheets si está configurado en st.secrets
-        if not st.session_state.get("enviado_sheets", False):
-            webhook_url = st.secrets.get("GSHEET_WEBHOOK_URL", "")
-            if webhook_url:
-                payload_sheet = {
-                    "fecha_hora": registro["fecha_hora"],
-                    "apellido": apellido,
-                    "nombre": nombre,
-                    "dni": dni,
-                    "carrera_origen": carrera_origen,
-                    "carrera_destino": carrera_destino,
-                    "motivo": motivo,
-                    "caso": caso["id_caso"],
-                    "aciertos": aciertos,
-                    "total": total_objetivos,
-                    "porcentaje": porcentaje_auto,
-                    "respuesta_b4": b4_val.strip(),
-                }
-                try:
-                    r = requests.post(webhook_url, json=payload_sheet, timeout=10)
-                    if r.status_code == 200:
-                        st.session_state.enviado_sheets = True
-                        st.toast("Registro enviado a la planilla docente.", icon="✅")
-                except Exception:
-                    st.warning("No se pudo sincronizar con la planilla en este momento; descarga tu comprobante.")
-
-        pdf_bytes = generar_pdf_comprobante(registro)
-        st.download_button(
-            label="📥 Descargar comprobante en PDF (.pdf)",
-            data=pdf_bytes,
-            file_name=f"comprobante_equivalencia_{dni or 'sin_dni'}_{caso['id_caso']}.pdf",
-            mime="application/pdf",
-            use_container_width=True,
-        )
-
-
-if es_dos_columnas:
-    col_izq, col_der = st.columns([1.0, 1.25], gap="large")
-    with col_izq:
-        render_contexto_y_texto(caso, meta, expandido_texto=True)
-    with col_der:
-        render_actividades()
-else:
-    render_contexto_y_texto(caso, meta, expandido_texto=True)
-    st.divider()
-    render_actividades()
+                disabled=(avance > 3 or tiempo_vencido
