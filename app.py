@@ -69,7 +69,8 @@ def generar_pdf_comprobante(datos: dict) -> bytes:
     linea_multilinea("1. Datos del/de la estudiante", alto=7)
     pdf.set_font(familia, "", 9.5)
     est = datos["estudiante"]
-    linea_multilinea(f"Apellido y Nombres: {est['nombre']}")
+    linea_multilinea(f"Apellido: {est['apellido']}")
+    linea_multilinea(f"Nombre: {est['nombre']}")
     linea_multilinea(f"DNI / N.º de Registro: {est['dni']}")
     linea_multilinea(f"Carrera de origen: {est['carrera_origen'] or 'No especificada'}")
     linea_multilinea(f"Carrera de destino: {est['carrera_destino'] or 'No especificada'}")
@@ -188,7 +189,8 @@ es_dos_columnas = modo_vista.startswith("💻")
 
 # --- PASO 0: DATOS DEL ESTUDIANTE ---
 with st.expander("👤 Datos del/de la estudiante", expanded=(st.session_state.bloque_actual == 0)):
-    nombre = st.text_input("Apellido y Nombres", key="est_nombre")
+    apellido = st.text_input("Apellido", key="est_apellido")
+    nombre = st.text_input("Nombre", key="est_nombre")
     dni = st.text_input("DNI / N.º de Registro", key="est_dni")
     carrera_origen = st.text_input("Carrera de origen", key="est_origen")
     carrera_destino = st.text_input("Carrera de destino", key="est_destino")
@@ -203,8 +205,8 @@ with st.expander("👤 Datos del/de la estudiante", expanded=(st.session_state.b
     )
     if st.session_state.bloque_actual == 0:
         if st.button("Comenzar evaluación →", type="primary", use_container_width=True):
-            if not nombre.strip() or not dni.strip():
-                st.error("Completa Apellido, Nombres y DNI para iniciar.")
+            if not apellido.strip() or not nombre.strip() or not dni.strip():
+                st.error("Completa Apellido, Nombre y DNI para iniciar.")
             else:
                 st.session_state.bloque_actual = 1
                 st.rerun()
@@ -356,8 +358,8 @@ def render_actividades():
             use_container_width=True,
             disabled=st.session_state.finalizado,
         ):
-            if not nombre.strip() or not dni.strip():
-                st.error("Verifica que Apellido, Nombres y DNI estén completos.")
+            if not apellido.strip() or not nombre.strip() or not dni.strip():
+                st.error("Verifica que Apellido, Nombre y DNI estén completos.")
             elif None in (resp_b5_trad, resp_b5_ia, resp_b5_ctx) and not tiempo_vencido:
                 st.warning("Completa las tres preguntas del Bloque 5 antes de finalizar.")
             else:
@@ -412,6 +414,7 @@ def render_actividades():
         registro = {
             "fecha_hora": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "estudiante": {
+                "apellido": apellido,
                 "nombre": nombre,
                 "dni": dni,
                 "carrera_origen": carrera_origen,
@@ -434,6 +437,7 @@ def render_actividades():
             if webhook_url:
                 payload_sheet = {
                     "fecha_hora": registro["fecha_hora"],
+                    "apellido": apellido,
                     "nombre": nombre,
                     "dni": dni,
                     "carrera_origen": carrera_origen,
