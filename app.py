@@ -1,5 +1,7 @@
-import json
 from datetime import datetime
+from io import BytesIO
+import json
+from docx import Document
 import streamlit as st
 
 st.set_page_config(
@@ -13,6 +15,52 @@ st.set_page_config(
 def cargar_caso(ruta: str) -> dict:
     with open(ruta, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def generar_docx_acta(datos: dict) -> bytes:
+    doc = Document()
+    doc.add_heading("Acta de Coloquio de Equivalencia — Inglés", level=1)
+    doc.add_paragraph(f"Fecha y hora de evaluación: {datos['fecha_hora']}")
+
+    doc.add_heading("1. Datos del/de la estudiante", level=2)
+    est = datos["estudiante"]
+    doc.add_paragraph(f"Apellido y Nombres: {est['nombre']}")
+    doc.add_paragraph(f"DNI / N.º de Registro: {est['dni']}")
+    doc.add_paragraph(f"Carrera de origen: {est['carrera_origen']}")
+    doc.add_paragraph(f"Carrera de destino: {est['carrera_destino']}")
+    doc.add_paragraph(f"Motivo del coloquio: {est['motivo']}")
+
+    doc.add_heading("2. Texto y fuente bibliográfica evaluada", level=2)
+    fuente = datos["fuente_bibliografica"]
+    doc.add_paragraph(f"Documento: {fuente['titulo_documento']}")
+    doc.add_paragraph(f"Institución / Fuente: {fuente['institucion_autora']}")
+    doc.add_paragraph(f"Tipo de publicación: {fuente['tipo_fuente']}")
+    doc.add_paragraph(f"URL: {fuente['url_fuente']}")
+
+    doc.add_heading("3. Resultado de ítems objetivos (Bloques 1, 2, 3 y 5)", level=2)
+    res = datos["resultado_objetivo"]
+    doc.add_paragraph(
+        f"Aciertos automáticos: {res['aciertos']} de {res['total']} ({res['porcentaje']} %)"
+    )
+
+    doc.add_heading("4. Reelaboración al español (Bloque 4 — Revisión docente)", level=2)
+    doc.add_paragraph(
+        datos["respuesta_bloque_4_espanol"].strip() or "(Sin respuesta registrada)"
+    )
+
+    doc.add_paragraph("Criterios de referencia (trazables al texto):")
+    for crit in datos["criterios_correccion_bloque_4"]:
+        doc.add_paragraph(crit, style="List Bullet")
+
+    doc.add_heading("5. Validación y dictamen docente", level=2)
+    doc.add_paragraph("Dictamen:   ☐ APROBADO     ☐ DESAPROBADO")
+    doc.add_paragraph("Observaciones:")
+    doc.add_paragraph("\nFirma y aclaración docente: ________________________________________")
+
+    buffer = BytesIO()
+    doc.save(buffer)
+    buffer.seek(0)
+    return buffer.getvalue()
 
 
 caso = cargar_caso("examen_fotografia.json")
@@ -38,7 +86,7 @@ with st.sidebar:
     )
     st.divider()
     st.info(
-        "Completa todos los bloques y presiona **Finalizar y generar comprobante** "
+        "Completa todos los bloques y presiona **Finalizar y generar acta** "
         "al pie del formulario."
     )
 
@@ -51,7 +99,9 @@ with st.container(border=True):
         st.markdown(f"**Título del documento:** {meta['titulo_documento']}")
         st.markdown(f"**Institución / Fuente:** {meta['institucion_autora']}")
         st.markdown(f"**Tipo de publicación:** {meta['tipo_fuente']}")
-        st.markdown(f"**Dirección de la fuente (URL):** [{meta['url_fuente']}]({meta['url_fuente']})")
+        st.markdown(
+            f"**Dirección de la fuente (URL):** [{meta['url_fuente']}]({meta['url_fuente']})"
+        )
     with col_meta2:
         st.markdown(f"**Área de aplicación:** {caso['area_destino']}")
         st.markdown(f"**Acceso / Licencia:** {meta['licencia_acceso']}")
@@ -154,9 +204,11 @@ with col_eval:
 
 # --- CORRECCIÓN AUTOMÁTICA Y EXPORTACIÓN ---
 st.divider()
-if st.button("Finalizar y generar comprobante de evaluación", type="primary"):
+if st.button("Finalizar y generar acta de evaluación", type="primary"):
     if not nombre.strip() or not dni.strip():
-        st.error("Por favor, completa tu Apellido, Nombres y DNI en el panel lateral antes de finalizar.")
+        st.error(
+            "Por favor, completa tu Apellido, Nombres y DNI en el panel lateral antes de finalizar."
+        )
     else:
         aciertos = 0
         total_objetivos = 11  # 1 (B1) + 4 (B2) + 3 (B3) + 3 (B5)
@@ -196,7 +248,9 @@ if st.button("Finalizar y generar comprobante de evaluación", type="primary"):
         )
 
         with st.expander("Ver retroalimentación detallada y trazabilidad textual", expanded=True):
-            st.markdown(f"- **Bloque 1:** {'✅ Correcto' if ok_b1 else '❌ Revisar'} — *{caso['bloque_1']['trazabilidad']}*")
+            st.markdown(
+                f"- **Bloque 1:** {'✅ Correcto' if ok_b1 else '❌ Revisar'} — *{caso['bloque_1']['trazabilidad']}*"
+            )
             st.markdown(f"- **Bloque 2 (Localización):** {sum(oks_b2)}/4 aciertos.")
             for idx, preg in enumerate(caso["bloque_3"]["preguntas"]):
                 st.markdown(
@@ -209,7 +263,7 @@ if st.button("Finalizar y generar comprobante de evaluación", type="primary"):
             for crit in caso["bloque_4"]["criterios_clave"]:
                 st.markdown(f"  - {crit}")
 
-        # Generar paquete de registro descargable
+        # Armar datos del acta y generar archivo Word (.docx)
         registro = {
             "fecha_hora": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "estudiante": {
@@ -230,9 +284,10 @@ if st.button("Finalizar y generar comprobante de evaluación", type="primary"):
             "criterios_correccion_bloque_4": caso["bloque_4"]["criterios_clave"],
         }
 
+        docx_bytes = generar_docx_acta(registro)
         st.download_button(
-            label="Descargar acta / comprobante (.json)",
-            data=json.dumps(registro, ensure_ascii=False, indent=2),
-            file_name=f"equivalencia_{dni}_{caso['id_caso']}.json",
-            mime="application/json",
+            label="Descargar acta en Word (.docx)",
+            data=docx_bytes,
+            file_name=f"acta_equivalencia_{dni}_{caso['id_caso']}.docx",
+            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         )
