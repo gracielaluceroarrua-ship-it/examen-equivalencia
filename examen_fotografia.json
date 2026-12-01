@@ -1,0 +1,134 @@
+{
+  "id_caso": "foto_doc_01",
+  "area_destino": "Fotografía / Artes Visuales / Comunicación",
+  "metadatos_bibliograficos": {
+    "titulo_documento": "Digital Photography for Object Documentation (Extracto adaptado para evaluación)",
+    "institucion_autora": "Sustainable Heritage Network / U.S. National Archives and Records Administration (NARA)",
+    "tipo_fuente": "Manual técnico institucional / Guía de buenas prácticas de preservación",
+    "url_fuente": "https://www.archives.gov/preservation/products/definitions/digitization-guidelines.html",
+    "licencia_acceso": "Acceso abierto / Dominio público institucional (Recursos educativos y de archivo)",
+    "proposito_comunicativo": "Estandarizar procedimientos técnicos básicos para documentar objetos físicos mediante fotografía digital fiel al original."
+  },
+  "situacion_problema": "Eres estudiante de primer año y colaboras en el registro fotográfico de objetos de un museo universitario. Tu objetivo es consultar este manual técnico para evitar tres problemas concretos: reflejos por exceso de sol, fotos borrosas o granuladas, y tonos de color alterados al guardar archivos en JPEG.",
+  "parrafos": [
+    {
+      "numero": 1,
+      "texto": "To document physical objects accurately, photographers need consistent lighting and controlled camera settings so that colors, textures, and details match the original item. Diffused daylight—such as open shade or a bright, overcast sky—is preferred over direct sunlight, which creates harsh contrast and glare."
+    },
+    {
+      "numero": 2,
+      "texto": "Exposure depends on three controls: aperture, shutter speed, and ISO. A smaller aperture (a higher f-number, like f/8) lets in less light but increases the area in sharp focus, whereas a wide aperture lets in more light while reducing the area in focus."
+    },
+    {
+      "numero": 3,
+      "texto": "ISO controls how sensitive the camera sensor is to light. A low ISO (between 100 and 400) reduces digital noise and preserves fine details, though it requires enough light or a steady tripod to prevent blur from slower shutter speeds."
+    },
+    {
+      "numero": 4,
+      "texto": "Shooting in RAW format keeps the most image data for later editing. In contrast, when saving images in JPEG or TIFF, selecting the right white balance—such as tungsten under artificial lights or daylight outdoors—prevents unwanted color tints."
+    }
+  ],
+  "bloque_1": {
+    "consigna": "Observa los datos bibliográficos, la URL institucional y el primer párrafo. ¿Por qué este documento resulta pertinente para tu objetivo de lectura?",
+    "opciones": [
+      "A) Porque compara precios de cámaras comerciales y recomienda marcas de lentes.",
+      "B) Porque es una guía técnica de un archivo nacional que explica cómo controlar luz y cámara para que colores, texturas y detalles sean fieles al objeto original.",
+      "C) Porque enseña técnicas artísticas para retratos en blanco y negro al aire libre.",
+      "D) Porque describe procedimientos químicos de revelado analógico."
+    ],
+    "correcta": "B) Porque es una guía técnica de un archivo nacional que explica cómo controlar luz y cámara para que colores, texturas y detalles sean fieles al objeto original.",
+    "trazabilidad": "Verificable en los metadatos (National Archives / Manual técnico) y Párrafo 1 ('consistent lighting and controlled camera settings so that colors, textures, and details match the original item')."
+  },
+  "bloque_2": {
+    "consigna": "Indica en qué número de párrafo se desarrolla cada eje informativo:",
+    "items": [
+      {
+        "enunciado": "Qué formato conserva más datos para edición y cómo evitar tintes de color indeseados.",
+        "correcta": "Párrafo 4"
+      },
+      {
+        "enunciado": "Por qué se prefiere la luz difusa (sombra abierta o cielo nublado) frente al sol directo.",
+        "correcta": "Párrafo 1"
+      },
+      {
+        "enunciado": "Cómo reducir el ruido digital y cuándo se necesita un trípode firme.",
+        "correcta": "Párrafo 3"
+      },
+      {
+        "enunciado": "Cómo varía el área enfocada según el tamaño de la apertura (número f).",
+        "correcta": "Párrafo 2"
+      }
+    ]
+  },
+  "bloque_3": {
+    "consigna": "Interpreta el sentido exacto de estas estructuras extraídas del texto:",
+    "preguntas": [
+      {
+        "fragmento": "«...Diffused daylight... is preferred over direct sunlight, which creates harsh contrast and glare.» (Párrafo 1)",
+        "opciones": [
+          "La luz difusa produce contraste duro y reflejos.",
+          "La luz solar directa es la que produce contraste duro y reflejos (glare).",
+          "Ambas fuentes de luz producen exactamente el mismo reflejo."
+        ],
+        "correcta": "La luz solar directa es la que produce contraste duro y reflejos (glare).",
+        "trazabilidad": "El pronombre relativo 'which' remite inmediatamente a 'direct sunlight'."
+      },
+      {
+        "fragmento": "«...a smaller aperture... lets in less light but increases the area in sharp focus, whereas a wide aperture lets in more light...» (Párrafo 2)",
+        "opciones": [
+          "Establece un contraste: la apertura pequeña deja pasar menos luz pero amplía el enfoque; en cambio, la apertura amplia deja entrar más luz.",
+          "Indica que ambas aperturas permiten el paso de la misma cantidad de luz.",
+          "Afirma que la apertura amplia siempre aumenta la zona nítida."
+        ],
+        "correcta": "Establece un contraste: la apertura pequeña deja pasar menos luz pero amplía el enfoque; en cambio, la apertura amplia deja entrar más luz.",
+        "trazabilidad": "Conectores de oposición 'but' y 'whereas' + comparativos 'smaller / less / higher'."
+      },
+      {
+        "fragmento": "«...a low ISO... reduces digital noise..., though it requires enough light or a steady tripod to prevent blur...» (Párrafo 3)",
+        "opciones": [
+          "Con ISO bajo nunca hace falta usar trípode ni iluminación.",
+          "Aunque el ISO bajo reduce el ruido digital, requiere buena luz o un trípode firme para evitar borrosidad (blur).",
+          "El ISO bajo aumenta siempre el ruido digital."
+        ],
+        "correcta": "Aunque el ISO bajo reduce el ruido digital, requiere buena luz o un trípode firme para evitar borrosidad (blur).",
+        "trazabilidad": "Conector concesivo 'though' + infinitivo de finalidad 'to prevent'."
+      }
+    ]
+  },
+  "bloque_4": {
+    "consigna": "Usando únicamente datos explícitos del texto, redacta en español (máximo 65 palabras) tres recomendaciones prácticas para resolver los tres problemas planteados en la situación inicial (reflejos, borrosidad/ruido y tintes de color en JPEG).",
+    "criterios_clave": [
+      "1) Usar luz difusa (sombra abierta o cielo nublado) en lugar de sol directo para evitar reflejos/contraste duro (P1).",
+      "2) Usar apertura menor (ej. f/8) para ampliar enfoque (P2) y/o ISO bajo (100-400) con buena luz o trípode firme para evitar ruido y borrosidad (P3).",
+      "3) Seleccionar el balance de blancos adecuado (tungsteno con luz artificial o luz día en exteriores) al guardar en JPEG/TIFF (P4)."
+    ]
+  },
+  "bloque_5": {
+    "traduccion_automatica": "Disparar en formato RAW conserva la mayor cantidad de datos de imagen para su edición posterior. Por el contrario, al guardar imágenes en JPEG o TIFF, seleccionar el balance de blancos adecuado —como tungsteno bajo luces artificiales o luz diurna en exteriores— evita tintes de color no deseados.",
+    "resumen_ia_defectuoso": "En conclusión, el manual indica que el formato JPEG conserva más información que el formato RAW y que no es necesario configurar el balance de blancos cuando se trabaja bajo luces artificiales.",
+    "pregunta_traduccion": {
+      "consigna": "Evalúa la traducción automática del Párrafo 4 respecto del original en inglés:",
+      "opciones": [
+        "Es fiel y precisa: conserva correctamente la distinción entre RAW y JPEG/TIFF y el rol del balance de blancos.",
+        "Es incorrecta porque invierte el significado de 'prevents' y 'artificial lights'."
+      ],
+      "correcta": "Es fiel y precisa: conserva correctamente la distinción entre RAW y JPEG/TIFF y el rol del balance de blancos."
+    },
+    "pregunta_resumen_ia": {
+      "consigna": "Audita el resumen generado por IA contrastándolo con el Párrafo 4:",
+      "opciones": [
+        "El resumen de la IA es válido y refleja fielmente el Párrafo 4.",
+        "El resumen de la IA es falso en dos puntos: el texto dice que RAW (no JPEG) conserva más datos, y sí exige ajustar el balance de blancos bajo luces artificiales (ej. tungsteno)."
+      ],
+      "correcta": "El resumen de la IA es falso en dos puntos: el texto dice que RAW (no JPEG) conserva más datos, y sí exige ajustar el balance de blancos bajo luces artificiales (ej. tungsteno)."
+    },
+    "pregunta_valoracion_contexto": {
+      "consigna": "Considerando la fuente institucional (National Archives) y el problema inicial, ¿cómo valoras la utilidad de este texto para un proyecto universitario local?",
+      "opciones": [
+        "Es altamente pertinente y confiable: proviene de un archivo nacional reconocido y ofrece pautas accesibles (luz natural difusa, trípode, balance de blancos) aplicables sin equipamiento costoso.",
+        "No es aplicable porque exige comprar cámaras industriales exclusivas."
+      ],
+      "correcta": "Es altamente pertinente y confiable: proviene de un archivo nacional reconocido y ofrece pautas accesibles (luz natural difusa, trípode, balance de blancos) aplicables sin equipamiento costoso."
+    }
+  }
+}
