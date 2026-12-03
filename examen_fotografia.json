@@ -1,473 +1,157 @@
 {
-  "course_metadata": {
-    "title": "An Introduction to Photography",
-    "subtitle": "A Comprehensive Guide to the Online Course",
-    "author": "Karl Taylor",
-    "publisher": "Karl Taylor Education",
-    "year": 2020,
-    "total_tutorials": 10,
-    "core_objective": "Master your camera in manual mode to achieve creative results",
-    "six_essentials": [
-      "Light",
-      "Subject",
-      "Optics",
-      "Aperture",
-      "Time",
-      "Recording Medium"
-    ]
+  "id_caso": "foto_karl_taylor_01",
+  "area_destino": "Fotografía / Artes Visuales / Comunicación",
+  "instruccion_general": "INSTRUCCIONES DE LA EVALUACIÓN: Esta actividad evalúa tu comprensión lectora en inglés aplicada a los fundamentos de fotografía a partir de la guía 'An Introduction to Photography' (Karl Taylor Education). Tienes un máximo de 60 minutos desde que inicias. Primero lee la situación y las pautas de lectura; revisa los fragmentos seleccionados (puedes abrirlos o cerrarlos cuando lo necesites) y avanza bloque por bloque. Responde cada etapa para habilitar la siguiente y evita recargar o cerrar la pestaña durante la sesión. Al finalizar, verás tu resumen y se registrará tu envío.",
+  "instruccion_lectura": "QUÉ HACER CON LOS FRAGMENTOS: Antes de resolver las actividades, lee los 4 fragmentos extraídos de la guía ('How Does Your Camera Work?', 'What Is Exposure In Photography?', 'Understanding Light' y 'The Recording Medium') para identificar el tema de cada uno y localizar dónde se tratan el funcionamiento de la cámara, la exposición/pasos (stops), el balance de blancos/temperatura color y el formato RAW vs. JPEG. Vuelve a los fragmentos cada vez que lo necesites al avanzar por los bloques 1 a 5[cite: 3, 5, 6, 10, 34, 42].",
+  "metadatos_bibliograficos": {
+    "titulo_documento": "An Introduction to Photography: A Comprehensive Guide to the Online Course (Extractos seleccionados)",
+    "institucion_autora": "Karl Taylor Education (Karl Taylor)",
+    "url_fuente": "https://visualeducation.com/wp-content/uploads/dlm_uploads/2020/04/Karl-Taylor-Education-introduction-to-photography.pdf",
+    "licencia_acceso": "Guía introductoria del curso online / Material de referencia del curso",
+    "situacion_problema": "Como estudiante que se inicia en el manejo manual de la cámara, debes consultar estos extractos del manual de Karl Taylor para resolver situaciones prácticas: entender cómo recorre la luz la cámara, calcular cambios de un paso (stop) en la exposición, elegir el balance de blancos adecuado y decidir entre disparar en RAW o JPEG según el control en posproducción[cite: 3, 6, 10, 34, 42]."
   },
-  "reference_scales": {
-    "full_stop_apertures": [
-      "f/1",
-      "f/1.4",
-      "f/2",
-      "f/2.8",
-      "f/4",
-      "f/5.6",
-      "f/8",
-      "f/11",
-      "f/16",
-      "f/22",
-      "f/32"
-    ],
-    "full_stop_shutter_speeds": [
-      "1\"",
-      "1/2",
-      "1/4",
-      "1/8",
-      "1/15",
-      "1/30",
-      "1/60",
-      "1/125",
-      "1/250",
-      "1/500",
-      "1/1000"
-    ],
-    "sensor_formats_mm": {
-      "crop_aps_c": { "width_mm": 23.5, "height_mm": 15.6 },
-      "full_frame": { "width_mm": 36.0, "height_mm": 24.0 },
-      "medium_format": { "width_mm": 53.4, "height_mm": 40.0 }
-    },
-    "kelvin_color_temperature_bands": [
-      { "range": "2500K - 3500K", "label": "Very Warm" },
-      { "range": "4000K - 5000K", "label": "Warm" },
-      { "range": "5500K - 6000K", "label": "Neutral" },
-      { "range": "6500K - 9000K", "label": "Cool" }
-    ]
-  },
-  "chapters": [
+  "parrafos": [
     {
-      "chapter_number": 1,
-      "title": "How Does Your Camera Work?",
-      "guide_page": 5,
-      "summary": "All cameras—whether DSLR, mirrorless, crop, full-frame, or medium format—follow six essential steps: light reflects off the subject, enters optics/lenses, passes through the aperture, is routed to the viewfinder (via mirror and prism in DSLRs or electronic preview in mirrorless), is controlled in time by the shutter, and is captured by the recording medium.",
-      "key_concepts": [
-        {
-          "name": "Six Essential Steps",
-          "details": "Light, Subject (Composition), Optics (Lenses), Aperture (Depth of Field), Time (Shutter Speed), and Recording Medium (Sensor)."
-        },
-        {
-          "name": "DSLR vs. Mirrorless",
-          "details": "DSLRs use a mirror and prism optical viewfinder path; mirrorless cameras omit the mirror and use an electronic viewfinder."
-        }
-      ],
-      "check_your_knowledge": [
-        "Where is the aperture usually located in a camera?",
-        "Name two reasons for the different physical size of cameras?",
-        "What's the main difference between DSLRs and Mirrorless cameras?",
-        "Which mechanism allows us to record a specific period of time on a camera?",
-        "What does the prism do in a DSLR?",
-        "Which mechanism allows us to record a specific period of time on a camera?"
-      ]
+      "numero": 1,
+      "titulo": "How Does Your Camera Work? (Ch. 1)",
+      "texto": "These six essentials of photography are light, subject, optics, aperture, time and the recording medium. Light reflects off your subject before entering the optics (or lens) and passing through the aperture. Mirrorless cameras have done away with the mirror and use an electronic viewfinder instead of a prism. Regardless of camera type, light is recorded for a certain amount of time controlled by the shutter before reaching the recording medium[cite: 6]."
     },
     {
-      "chapter_number": 2,
-      "title": "What Is Exposure In Photography?",
-      "guide_page": 10,
-      "summary": "Exposure is the brightness or darkness of an image, measured in stops and controlled primarily by shutter speed and aperture. A one-stop upward change doubles light; a one-stop downward change halves light. Using the exposure seesaw metaphor, changing one setting requires an equal and opposite stop change in the other to maintain balanced exposure.",
-      "key_concepts": [
-        {
-          "name": "One-Stop & One-Third Stop Changes",
-          "details": "Doubling or halving light equals one stop; one-third stop increments provide finer exposure control."
-        },
-        {
-          "name": "Exposure Seesaw & Light Meter",
-          "details": "Centered exposure scale indicates balanced exposure; left indicates underexposure, right indicates overexposure."
-        },
-        {
-          "name": "Viewfinder Indicators",
-          "details": "Includes shutter speed (e.g., 100 for 1/100s, 1\" for 1s), aperture, exposure scale, mode (M, A, Tv, P), ISO, max bursts, focus lock dot, flash status, focus points, and AE lock (*)."
-        }
-      ],
-      "check_your_knowledge": [
-        "What does underexposure actually mean?",
-        "What amount of exposure change does 'one-stop' relate to?",
-        "If my picture was 'one-stop' underexposed at 1/250th, what shutter speed would give me the correct exposure?",
-        "If my picture was 'one-stop' overexposed at f11, what aperture setting would give me the correct exposure?",
-        "What is it in your viewfinder that indicates if you have the correct exposure?"
-      ]
+      "numero": 2,
+      "titulo": "What Is Exposure In Photography? (Ch. 2)",
+      "texto": "Exposure refers to the brightness or darkness of an image and is measured in stops by adjusting shutter speed and/or aperture. Any change in shutter speed or aperture that doubles or halves the amount of light is known as a one-stop change in exposure. For example, a change from f32 to f22 is a one-stop increase, just as changing from 1/60 to 1/125 is a one-stop decrease[cite: 10]."
     },
     {
-      "chapter_number": 3,
-      "title": "Shutter Speed",
-      "guide_page": 21,
-      "summary": "Shutter speed governs both exposure duration and recorded motion. Fast shutter speeds freeze motion and admit less light; slow shutter speeds allow more light and create motion blur (requiring a tripod when static elements must stay sharp). Three core action techniques are frozen action, panning, and motion blur.",
-      "key_concepts": [
-        {
-          "name": "Creative Motion Techniques",
-          "details": "Frozen action (fast shutter), panning (slow shutter while tracking moving subject for sharp subject and blurred background), and motion blur (slow shutter on a tripod to blur moving elements while keeping stationary parts sharp)."
-        }
-      ],
-      "check_your_knowledge": [
-        "Shutter speeds can determine exposure, what else will they determine?",
-        "What is the technique called when you track your subject with a relatively slow shutter speed?",
-        "Which shutter speeds 'freeze' action?",
-        "Approximately what shutter speed will be good for capturing 'silky' wave motion?",
-        "If using a very slow shutter speed what aperture size will you likely require: big, medium or small?"
-      ]
+      "numero": 3,
+      "titulo": "Understanding Light — White Balance & Kelvin (Ch. 8)",
+      "texto": "White balance and the Kelvin scale help manage color in different lighting conditions. Under tungsten lighting the camera adds cool tones, under fluorescent it adds magenta to cancel green light, and under cloudy or shade conditions it adds warm or slightly warmer tones, whereas daylight and flash keep color balance neutral[cite: 34, 36]."
     },
     {
-      "chapter_number": 4,
-      "title": "Camera Focus",
-      "guide_page": 29,
-      "summary": "Sharpness depends on focusing light accurately through lens elements onto the recording medium via manual focus (MF) or autofocus (AF). Autofocus relies on selecting focus points within the autofocus area and choosing focus modes such as single shot (locks on half-press) or continuous (tracks moving subjects).",
-      "key_concepts": [
-        {
-          "name": "Manual vs. Autofocus",
-          "details": "MF gives direct control in low light, low contrast, busy scenes, or fixed-focus series; AF is fast and offers modes and eye detection."
-        },
-        {
-          "name": "Focus Points & Controls",
-          "details": "Selected automatically or manually via dials, buttons, joystick, or back-button focus."
-        }
-      ],
-      "check_your_knowledge": [
-        "How do cameras autofocus work?",
-        "What does 'MF' mean on your camera or lens?",
-        "What are the markings in meters and feet for on a lens?",
-        "With your camera how can you choose where to focus in an image?",
-        "Which focus mode would you use for a subject moving towards you?"
-      ]
-    },
-    {
-      "chapter_number": 5,
-      "title": "Aperture & Depth of Field",
-      "guide_page": 35,
-      "summary": "Aperture controls both light volume and depth of field (the zone of acceptable sharpness around the focal point). Small f-numbers (large apertures, e.g., f/1.2–f/2.8) admit more light and yield shallow depth of field (subject separation/bokeh); large f-numbers (small apertures, e.g., f/16–f/22) admit less light and yield greater depth of field (plus starbursts on point light sources). Subject distance, magnification, and sensor size also affect depth of field.",
-      "key_concepts": [
-        {
-          "name": "Balancing Aperture & Shutter Speed",
-          "details": "Changing f-stop for creative depth of field requires compensating with shutter speed to keep exposure balanced."
-        }
-      ],
-      "check_your_knowledge": [
-        "What two things happen as you decrease the size of the aperture?",
-        "Describe in the best terms what depth of field is.",
-        "If 1/1000th and f2.8 is the correct exposure, what would be the correct shutter speed for f8?",
-        "Why is shallow depth of field often used for portraits?",
-        "Other than aperture settings, what is the key factor that determines depth of field?"
-      ]
-    },
-    {
-      "chapter_number": 6,
-      "title": "Get Creative in Manual Mode",
-      "guide_page": 42,
-      "summary": "Manual mode gives full creative control over exposure, motion, and depth of field as ambient light changes—such as opening aperture from f/16 to f/14 (one-third stop) at 4 seconds during a sunset seascape to preserve water motion while adapting to falling light. Other techniques include light painting with long exposures, shallow-DOF portraits, intentional underexposure, wide-DOF scenes, and hyperfocal distance focusing to maximize depth of field.",
-      "key_concepts": [
-        {
-          "name": "Adapting to Changing Light",
-          "details": "When shutter speed must stay fixed for motion effect, adjust aperture (and/or use filters and a tripod)."
-        },
-        {
-          "name": "Hyperfocal Distance & Long Exposure",
-          "details": "Selecting an optimal focal point maximizes depth of field in landscapes; tripods and shutter releases prevent shake."
-        }
-      ],
-      "check_your_knowledge": [
-        "Karl used a tripod, camera and lens to capture some beautiful landscape images in the chapter. What other key piece of equipment does he use and why?",
-        "If the best exposure was f16 at 4 seconds, what would the same scene look like if you took the shot at f16 and 2 seconds?",
-        "If the best exposure was f16 at 4 seconds, what would the same scene look like if you took the f11 at 2 seconds?",
-        "Why was a tripod important for the shots in this chapter?",
-        "When photographing near the sea, what must you be careful of?"
-      ]
-    },
-    {
-      "chapter_number": 7,
-      "title": "Optics and Lenses",
-      "guide_page": 50,
-      "summary": "Lenses converge light onto a focal point; focal length is the distance from the sensor to that focal point and governs angle of view and magnification. Lenses fall into prime (fixed focal length, often wider maximum aperture) and zoom categories, spanning fisheye, ultra wide angle, wide angle, standard, short telephoto, telephoto, super telephoto, and macro (1:1 magnification).",
-      "key_concepts": [
-        {
-          "name": "Focal Length & Angle of View",
-          "details": "Shorter focal lengths give wider angles of view and lower magnification; longer focal lengths narrow the angle of view and increase magnification."
-        },
-        {
-          "name": "Lens Markings & Maximum Aperture",
-          "details": "Lens barrels indicate focal range, maximum aperture (1:2.8 or variable 1:4-5.6), stabilization, focus motor, and filter thread diameter (ø)."
-        }
-      ],
-      "check_your_knowledge": [
-        "What is the purpose of lenses?",
-        "Which lens would magnify the image the most: 24mm or 200mm?",
-        "Which of these could be a fisheye focal length: 15mm or 30mm?",
-        "Which of the following lenses would usually be best for portraits: 35mm or 85mm?",
-        "What is angle of view?"
-      ]
-    },
-    {
-      "chapter_number": 8,
-      "title": "Understanding Light",
-      "guide_page": 59,
-      "summary": "Light shapes mood and emotion through quality, source, direction, and color temperature. Key concepts include natural light (such as the magic hour), ambient light, hard light (small/distant source creating distinct shadows), soft light (diffused/homogeneous light), direct, reflected, and transmitted light, light combinations, and white balance presets vs. Kelvin temperature.",
-      "key_concepts": [
-        {
-          "name": "Light Quality & Transmission",
-          "details": "Hard vs. soft light; direct, reflected, and transmitted light."
-        },
-        {
-          "name": "White Balance & Kelvin Scale",
-          "details": "Presets (AWB, Tungsten, Fluorescent, Daylight, Flash, Cloudy, Shade) and custom Kelvin settings manage color cast across warm to cool tones."
-        }
-      ],
-      "check_your_knowledge": [
-        "What does the terminology 'hard light' or 'soft light' mean?",
-        "What is the difference in results if you used hard light or soft light?",
-        "Where does light come from?",
-        "What natural weather condition gives us 'soft light'?",
-        "What is color temperature?",
-        "What type of units are used to describe color temperature?"
-      ]
-    },
-    {
-      "chapter_number": 9,
-      "title": "The Recording Medium",
-      "guide_page": 70,
-      "summary": "Building on the camera obscura principle, modern digital sensors (mostly CMOS, alongside CCD) use millions of photosites to capture photons as electrical signals stored on memory cards, while film remains an analog option. Image quality relates to sensor format (crop APS-C, full-frame, medium format), photosite size (in microns), megapixels vs. post-compression resolution, ISO sensitivity vs. noise, and RAW vs. JPEG file formats.",
-      "key_concepts": [
-        {
-          "name": "Megapixels vs. Resolution",
-          "details": "Megapixels measure pixel count (millions of pixels); resolution relates to stored data quality after compression."
-        },
-        {
-          "name": "ISO & RAW vs. JPEG",
-          "details": "Higher ISO increases light sensitivity at the cost of noise; RAW retains more data for post-production than compressed JPEGs (which can exhibit pixel clumping)."
-        }
-      ],
-      "check_your_knowledge": [
-        "What is the difference between resolution and megapixels?",
-        "How many pixels are in a 22 megapixel image?",
-        "What is medium format?",
-        "Name two advantages of 35mm cameras over medium format cameras.",
-        "Name two advantage of medium format cameras over 35mm cameras.",
-        "Why would you avoid increasing ISO?"
-      ]
-    },
-    {
-      "chapter_number": 10,
-      "title": "The Composition",
-      "guide_page": 80,
-      "summary": "Strong composition directs viewer attention to the main subject and keeps the eye exploring the frame. Core guidelines include identifying the focal subject and shooting perspective, using leading lines, framing, and symmetry, leveraging color combinations, and applying the rule of thirds and the golden ratio / golden spiral (Phi, ~1.6180339).",
-      "key_concepts": [
-        {
-          "name": "Visual Guidance & Framing",
-          "details": "Leading lines, framing elements, symmetry, and color contrast/juxtaposition."
-        },
-        {
-          "name": "Rule of Thirds & Golden Spiral",
-          "details": "3x3 grid intersections/lines versus Fibonacci/Phi spiral paths and human visual perception cues."
-        }
-      ],
-      "check_your_knowledge": [
-        "Shutter speeds can determine exposure. What else will they determine?",
-        "What is the technique called when you track your subject with a relatively slow shutter speed?",
-        "Which shutter speeds 'freeze' action?",
-        "Approximately what shutter speed will be good for capturing 'silky' wave motion?",
-        "If using a very slow shutter speed, what aperture size will you likely require: big, medium or small?"
-      ]
+      "numero": 4,
+      "titulo": "The Recording Medium — ISO & RAW vs. JPEG (Ch. 9)",
+      "texto": "Higher ISO numbers make the recording medium more sensitive to light, whereas lower ISO numbers are less sensitive; higher ISOs can degrade image quality with noise, especially in shadow tones. Both RAW and JPEG contain the same number of pixels, but RAW stores far more information within those pixels for post-production, whereas JPEG compression produces smaller file sizes and can cause pixel clumping[cite: 42]."
     }
-  ]
+  ],
+  "bloque_1": {
+    "instruccion_previa": "ANTES DE RESPONDER EL BLOQUE 1: Revisa los datos bibliográficos, el propósito declarado de la guía ('master your camera in manual mode') y el Fragmento 1. Con esa información, responde las dos preguntas sobre el género del documento y su propósito comunicativo[cite: 3, 6].",
+    "consigna": "Reconocimiento del género y del propósito comunicativo: analiza la fuente, el contexto del curso y los fragmentos para responder ambas preguntas.",
+    "pregunta_genero": {
+      "consigna": "1.1 ¿Qué género discursivo o tipo de texto es este documento?",
+      "opciones": [
+        "Guía didáctica / manual introductorio de un curso de fotografía.",
+        "Catálogo de precios de insumos fotográficos de laboratorio.",
+        "Crónica de viaje o reportaje periodístico sobre una exposición.",
+        "Reglamento legal sobre derechos de autor de imágenes."
+      ],
+      "correcta": "Guía didáctica / manual introductorio de un curso de fotografía.",
+      "trazabilidad": "La portada y la introducción definen el texto como una guía integral de apoyo al curso online 'An Introduction to Photography' con conceptos, esquemas y resúmenes[cite: 3]."
+    },
+    "pregunta_proposito": {
+      "consigna": "1.2 ¿Cuál es el propósito comunicativo principal de la guía para quien aprende fotografía?",
+      "opciones": [
+        "Vender un modelo específico de cámara réflex profesional.",
+        "Ayudar a comprender los fundamentos de la cámara y dominarla en modo manual para lograr resultados creativos.",
+        "Explicar únicamente la historia química del revelado analógico del siglo XIX.",
+        "Reemplazar toda práctica fotográfica por edición automatizada."
+      ],
+      "correcta": "Ayudar a comprender los fundamentos de la cámara y dominarla en modo manual para lograr resultados creativos.",
+      "trazabilidad": "Verificable en la introducción del curso ('help you master your camera in manual mode so that you can confidently create your own amazing images')[cite: 3]."
+    }
+  },
+  "bloque_2": {
+    "instruccion_previa": "ANTES DE RESPONDER EL BLOQUE 2: Recorre rápidamente los 4 fragmentos (scanning) buscando términos clave como 'shutter', 'one-stop', 'tungsten', 'Kelvin', 'RAW', 'JPEG' o 'ISO'. Luego asocia cada enunciado en español con el número de fragmento correspondiente[cite: 6, 10, 34, 42].",
+    "consigna": "Indica en qué fragmento se desarrolla cada tema:",
+    "items": [
+      {
+        "enunciado": "Qué implica un cambio de un paso (one-stop) al duplicar o reducir a la mitad la luz y cómo varía entre f32/f22 o 1/60/1/125.",
+        "correcta": "Fragmento 2"
+      },
+      {
+        "enunciado": "Cómo responde el balance de blancos ante luz tungsteno, fluorescente, nublado, sombra, luz día o flash.",
+        "correcta": "Fragmento 3"
+      },
+      {
+        "enunciado": "Cómo entra la luz, qué diferencia hay entre cámaras mirrorless y con espejo/prisma, y cuáles son los seis elementos esenciales.",
+        "correcta": "Fragmento 1"
+      },
+      {
+        "enunciado": "Cómo afecta un ISO alto con ruido y qué diferencia hay entre almacenar en RAW o en JPEG.",
+        "correcta": "Fragmento 4"
+      }
+    ]
+  },
+  "bloque_3": {
+    "instruccion_previa": "ANTES DE RESPONDER EL BLOQUE 3: Lee cada enunciado extraído de los fragmentos en su contexto y selecciona la interpretación que expresa con exactitud lo que dice el texto[cite: 6, 10, 42].",
+    "consigna": "Interpreta el sentido exacto de estas afirmaciones del texto:",
+    "preguntas": [
+      {
+        "fragmento": "«Mirrorless cameras have done away with the mirror and use an electronic viewfinder instead of a prism.» (Fragmento 1)[cite: 6]",
+        "opciones": [
+          "Las cámaras mirrorless prescinden del espejo y emplean un visor electrónico en lugar de un prisma.",
+          "Las cámaras mirrorless agregan un segundo espejo y un prisma óptico más grande.",
+          "Solo las cámaras mirrorless pueden usar un obturador para medir el tiempo."
+        ],
+        "correcta": "Las cámaras mirrorless prescinden del espejo y emplean un visor electrónico en lugar de un prisma.",
+        "trazabilidad": "'Done away with' indica eliminar/prescindir de algo, y 'instead of' marca la sustitución del prisma por el visor electrónico[cite: 6]."
+      },
+      {
+        "fragmento": "«Any change in shutter speed or aperture that doubles or halves the amount of light is known as a one-stop change in exposure.» (Fragmento 2)[cite: 10]",
+        "opciones": [
+          "Un cambio de un paso (one-stop) ocurre cuando se duplica o se reduce a la mitad la cantidad de luz.",
+          "Un cambio de un paso ocurre solo cuando se modifica el tamaño de la tarjeta de memoria.",
+          "Duplicar la luz equivale siempre a diez pasos de exposición."
+        ],
+        "correcta": "Un cambio de un paso (one-stop) ocurre cuando se duplica o se reduce a la mitad la cantidad de luz.",
+        "trazabilidad": "Definición explícita de 'one-stop change' en función de duplicar ('doubles') o reducir a la mitad ('halves') la luz[cite: 10]."
+      },
+      {
+        "fragmento": "«Both RAW and JPEG contain the same number of pixels, but RAW stores far more information within those pixels for post-production...» (Fragmento 4)[cite: 42]",
+        "opciones": [
+          "RAW y JPEG tienen la misma cantidad de píxeles, pero RAW conserva mucha más información dentro de ellos para posproducción.",
+          "RAW tiene menos píxeles que JPEG y no permite realizar ajustes en posproducción.",
+          "JPEG guarda más información de color que RAW porque no aplica compresión."
+        ],
+        "correcta": "RAW y JPEG tienen la misma cantidad de píxeles, pero RAW conserva mucha más información dentro de ellos para posproducción.",
+        "trazabilidad": "El contraste con 'but' señala igualdad en número de píxeles y mayor información almacenada en RAW para posproducción[cite: 42]."
+      }
+    ]
+  },
+  "bloque_4": {
+    "instruccion_previa": "ANTES DE ESCRIBIR EL BLOQUE 4: Revisa la situación inicial y contrasta los fragmentos 2, 3 y 4. Redacta en español una síntesis breve (máximo 65 palabras) con recomendaciones prácticas respaldadas únicamente por los fragmentos, sin agregar información externa ni copiar frases largas sin reelaborar[cite: 10, 34, 42].",
+    "consigna": "Usando únicamente información de los fragmentos, redacta en español (máximo 65 palabras) tres recomendaciones prácticas vinculadas con la exposición, el balance de blancos y el formato de archivo.",
+    "criterios_clave": [
+      "1) Ajustar apertura o velocidad de obturación en pasos (stops) para duplicar o reducir a la mitad la luz según se necesite (Fragmento 2)[cite: 10].",
+      "2) Configurar el balance de blancos según la luz (tungsteno, fluorescente, nublado, sombra, luz día o flash) para controlar el tono (Fragmento 3)[cite: 34, 36].",
+      "3) Usar RAW para conservar más datos en posproducción o evitar ruido excesivo por ISO alto (Fragmento 4)[cite: 42]."
+    ]
+  },
+  "bloque_5": {
+    "instruccion_previa": "ANTES DE RESPONDER EL BLOQUE 5: Compara el Fragmento 4 con una traducción de referencia y con un resumen defectuoso para evaluar su fidelidad al texto fuente[cite: 42].",
+    "traduccion_automatica": "Los números de ISO más altos hacen que el medio de grabación sea más sensible a la luz, mientras que los números de ISO más bajos son menos sensibles; los ISO altos pueden degradar la calidad de imagen con ruido, especialmente en las sombras. Tanto RAW como JPEG contienen la misma cantidad de píxeles, pero RAW almacena mucha más información dentro de esos píxeles para la posproducción, mientras que la compresión JPEG produce archivos más pequeños y puede provocar agrupamiento de píxeles[cite: 42].",
+    "resumen_ia_defectuoso": "En resumen, subir el ISO siempre mejora la nitidez sin ruido y los archivos JPEG conservan más información para editar en posproducción que los archivos RAW[cite: 42].",
+    "pregunta_traduccion": {
+      "consigna": "Evalúa la traducción de referencia respecto del Fragmento 4:",
+      "opciones": [
+        "Es fiel y precisa: refleja correctamente la sensibilidad del ISO, el ruido en sombras y la diferencia entre RAW y JPEG[cite: 42].",
+        "Es incorrecta porque afirma que RAW produce archivos más pequeños que JPEG."
+      ],
+      "correcta": "Es fiel y precisa: refleja correctamente la sensibilidad del ISO, el ruido en sombras y la diferencia entre RAW y JPEG[cite: 42]."
+    },
+    "pregunta_resumen_ia": {
+      "consigna": "Audita el resumen defectuoso contrastándolo con el Fragmento 4:",
+      "opciones": [
+        "El resumen es correcto y coincide con lo que explica el fragmento.",
+        "El resumen contradice el fragmento: el ISO alto puede generar ruido (especialmente en sombras) y RAW (no JPEG) almacena más información para posproducción[cite: 42]."
+      ],
+      "correcta": "El resumen contradice el fragmento: el ISO alto puede generar ruido (especialmente en sombras) y RAW (no JPEG) almacena más información para posproducción[cite: 42]."
+    },
+    "pregunta_valoracion_contexto": {
+      "consigna": "Considerando el curso 'An Introduction to Photography' y la situación planteada, ¿cómo valoras la utilidad de estos fragmentos para quien empieza en modo manual?",
+      "opciones": [
+        "Son muy útiles como base conceptual porque conectan el funcionamiento de la cámara con decisiones concretas de exposición, color y formato[cite: 3, 6, 10, 34, 42].",
+        "No sirven para principiantes porque omiten por completo la relación entre luz, cámara y registro."
+      ],
+      "correcta": "Son muy útiles como base conceptual porque conectan el funcionamiento de la cámara con decisiones concretas de exposición, color y formato[cite: 3, 6, 10, 34, 42]."
+    }
+  }
 }
-```[cite: 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
-
----
-
-## 2. Script en Python rediseñado (`photography_course_engine.py`)
-
-Este módulo carga el JSON, valida su integridad básica, permite listar o inspeccionar capítulos, calcular compensaciones en pasos completos (*stops*) entre apertura y velocidad de obturación (principio del *exposure seesaw*), y extraer preguntas de repaso por capítulo o de forma aleatoria.
-
-```python
-"""Engine for 'An Introduction to Photography' (Karl Taylor Education, 2020)."""
-
-from __future__ import annotations
-
-import json
-import random
-from dataclasses import dataclass
-from pathlib import Path
-from typing import Any
-
-
-FULL_STOP_APERTURES: list[float] = [
-    1.0, 1.4, 2.0, 2.8, 4.0, 5.6, 8.0, 11.0, 16.0, 22.0, 32.0
-]
-
-# Represented in seconds (e.g., 1.0 = 1", 1/125 = 0.008)
-FULL_STOP_SHUTTER_SECONDS: list[float] = [
-    1.0,
-    1 / 2,
-    1 / 4,
-    1 / 8,
-    1 / 15,
-    1 / 30,
-    1 / 60,
-    1 / 125,
-    1 / 250,
-    1 / 500,
-    1 / 1000,
-]
-
-
-@dataclass
-class PhotographyCourse:
-    """Structured access and exposure helpers for the course JSON."""
-
-    data: dict[str, Any]
-
-    @classmethod
-    def from_json(cls, json_path: str | Path) -> "PhotographyCourse":
-        path = Path(json_path)
-        with path.open("r", encoding="utf-8") as handle:
-            payload = json.load(handle)
-        if "chapters" not in payload or not isinstance(payload["chapters"], list):
-            raise ValueError("Invalid course JSON: missing 'chapters' list.")
-        return cls(data=payload)
-
-    def get_title(self) -> str:
-        meta = self.data.get("course_metadata", {})
-        return f"{meta.get('title', 'Photography')} ({meta.get('year', 'N/A')})"
-
-    def list_chapters(self) -> list[str]:
-        lines: list[str] = []
-        for ch in self.data["chapters"]:
-            lines.append(
-                f"Ch. {ch['chapter_number']:02d} (p. {ch['guide_page']}): {ch['title']}"
-            )
-        return lines
-
-    def get_chapter(self, chapter_number: int) -> dict[str, Any]:
-        for ch in self.data["chapters"]:
-            if ch["chapter_number"] == chapter_number:
-                return ch
-        raise KeyError(f"Chapter {chapter_number} not found.")
-
-    def get_quiz_questions(self, chapter_number: int | None = None) -> list[dict[str, Any]]:
-        questions: list[dict[str, Any]] = []
-        chapters = (
-            [self.get_chapter(chapter_number)]
-            if chapter_number is not None
-            else self.data["chapters"]
-        )
-        for ch in chapters:
-            for idx, q in enumerate(ch.get("check_your_knowledge", []), start=1):
-                questions.append(
-                    {
-                        "chapter": ch["chapter_number"],
-                        "chapter_title": ch["title"],
-                        "question_index": idx,
-                        "question": q,
-                    }
-                )
-        return questions
-
-    def sample_quiz(self, count: int = 5, chapter_number: int | None = None) -> list[dict[str, Any]]:
-        pool = self.get_quiz_questions(chapter_number=chapter_number)
-        if not pool:
-            return []
-        return random.sample(pool, k=min(count, len(pool)))
-
-
-def format_shutter(seconds: float) -> str:
-    """Format shutter duration in Karl Taylor's notation (e.g., 1\" or 1/125)."""
-    if seconds >= 1.0:
-        return f'{int(seconds) if seconds.is_integer() else seconds}"'
-    denom = round(1.0 / seconds)
-    return f"1/{denom}"
-
-
-def format_aperture(f_number: float) -> str:
-    """Format aperture f-stop cleanly (e.g., f/2.8 or f/8)."""
-    return f"f/{int(f_number)}" if f_number.is_integer() else f"f/{f_number}"
-
-
-def nearest_full_stop_index(value: float, scale: list[float]) -> int:
-    return min(range(len(scale)), key=lambda i: abs(scale[i] - value))
-
-
-def compensate_shutter_for_aperture_change(
-    current_shutter_sec: float,
-    initial_aperture: float,
-    new_aperture: float,
-) -> dict[str, Any]:
-    """
-    Calculate the shutter speed needed to maintain equivalent exposure when
-    aperture changes along the full-stop scale (exposure seesaw principle).
-
-    Opening the aperture (smaller f-number) lets in more light, so shutter speed
-    must become faster (smaller duration) to compensate.
-    """
-    idx_init = nearest_full_stop_index(initial_aperture, FULL_STOP_APERTURES)
-    idx_new = nearest_full_stop_index(new_aperture, FULL_STOP_APERTURES)
-
-    # In FULL_STOP_APERTURES, index increases as aperture gets SMALLER (less light).
-    # Each step right = -1 stop of light; each step left = +1 stop of light.
-    light_delta_stops = float(idx_init - idx_new)
-
-    # To keep exposure constant, shutter light change must equal -light_delta_stops.
-    # Doubling shutter duration (e.g., 1/250 -> 1/125) adds +1 stop of light.
-    compensated_shutter_sec = current_shutter_sec / (2.0 ** light_delta_stops)
-    nearest_shutter_idx = nearest_full_stop_index(
-        compensated_shutter_sec, FULL_STOP_SHUTTER_SECONDS
-    )
-
-    return {
-        "initial_aperture": format_aperture(FULL_STOP_APERTURES[idx_init]),
-        "new_aperture": format_aperture(FULL_STOP_APERTURES[idx_new]),
-        "aperture_light_change_stops": light_delta_stops,
-        "initial_shutter": format_shutter(current_shutter_sec),
-        "exact_compensated_shutter": format_shutter(compensated_shutter_sec),
-        "nearest_scale_shutter": format_shutter(
-            FULL_STOP_SHUTTER_SECONDS[nearest_shutter_idx]
-        ),
-    }
-
-
-def main() -> None:
-    json_file = Path(__file__).with_name("intro_photography_karl_taylor.json")
-    if not json_file.exists():
-        print(f"JSON file not found at: {json_file}")
-        return
-
-    course = PhotographyCourse.from_json(json_file)
-    print(f"=== {course.get_title()} ===")
-    for line in course.list_chapters():
-        print(" ", line)
-
-    print("\n--- Example: Exposure Seesaw Compensation ---")
-    # Example from Ch. 5 Check Your Knowledge: 1/1000s at f/2.8 -> f/8 (3 stops smaller)
-    result = compensate_shutter_for_aperture_change(
-        current_shutter_sec=1 / 1000,
-        initial_aperture=2.8,
-        new_aperture=8.0,
-    )
-    print(result)
-
-    print("\n--- Sample Quiz Question ---")
-    for item in course.sample_quiz(count=1):
-        print(
-            f"[Ch. {item['chapter']} - {item['chapter_title']}] Q{item['question_index']}: "
-            f"{item['question']}"
-        )
-
-
-if __name__ == "__main__":
-    main()
